@@ -1,4 +1,4 @@
-# Linux on TON
+![Linux on TON — RISC-V, Tolk, TVM](assets/linux-on-ton.png)
 
 [Русская версия](README.ru.md) · [Quick start](docs/QUICKSTART.md) · [Measurements](benchmarks/README.md) · [Roadmap](ROADMAP.md)
 
@@ -7,6 +7,10 @@
 A transaction can only do a limited amount of work. The contract saves the program counter, registers, modified memory and device state in TON cells. The next message resumes the same machine. Even a short shell command can span hundreds of transactions.
 
 **What runs today?** Local TVM reached an interactive root shell starting at CPU reset. On TON Testnet, an earlier contract restored an already booted machine and ran `echo TON`. A full cold boot on the public network remains an open milestone.
+
+![Linux 6.1.14 boots to a root shell in local TVM](assets/ton-linux-boot.gif)
+
+*Accelerated replay of the [UART capture](evidence/cold-uart.txt) from local TVM, from kernel startup to the root prompt.*
 
 ## Which Linux runs here?
 
