@@ -37,6 +37,20 @@ Jan  1 00:00:02 login[23]: root login on 'console'
 
 In a separate [reference session](examples/busybox/console.txt), the shell ran loops, pipes, file operations and background processes. Files survived across commands in the same boot. A fresh reset starts with the original image. The test found no network interface. Guest root does not control the TON account.
 
+### Inside the 12 MiB machine
+
+| Parameter | 12 MiB contract |
+|---|---|
+| Registers | 32 × 32 bits, x0 fixed at zero |
+| Instruction / step counter | 32 / 64 bits |
+| RAM addresses | `0x80000000`–`0x80BFFFFF` |
+| Storage layout | 120 bytes per page, 425 pages per block |
+| RAM blocks at the shell | 181 / 247 |
+| Timer sampling | Every 1,024 guest instructions, phase adjusted |
+| Output limit | 4 096 bytes per input buffer |
+
+[Full specification and developer reference](docs/SPEC.md) · [Instruction coverage](docs/ISA.md) · [Boot milestones](docs/BOOT.md) · [Compatibility and limits](docs/LIMITATIONS.md)
+
 ## How much does it cost?
 
 **Local tests cost zero GRAM.** They run on your computer without a wallet or deployment. The table below reports the historical net spend of one [Testnet contract](https://testnet.tonviewer.com/kQDQc_Vyaf8sDrNTMUGzdRLwlcviwx46cA5DHL9-kzFMk0Mw) using a saved shell.
