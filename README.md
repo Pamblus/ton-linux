@@ -1,46 +1,86 @@
 # Linux on TON
 
-[Русский](README.ru.md) · [Quick start](docs/QUICKSTART.md) · [TON message reference](docs/PROTOCOL.md) · [Measurements](docs/EXPERIMENTS.md)
+[Русская версия](README.ru.md) · [Quick start](docs/QUICKSTART.md) · [Measurements](benchmarks/README.md) · [Roadmap](ROADMAP.md)
 
-**A Tolk contract emulates a 32-bit RISC-V machine.** Linux 6.1.14 boots on that machine and starts a BusyBox shell. The contract stores the program counter, registers, RAM and serial device in TVM cells so another call can resume execution.
+**Linux on TON is a RISC-V computer implemented as a TON smart contract.** The contract, written in Tolk, executes the machine instructions of a Linux kernel and its user programs inside the TON Virtual Machine (TVM). A serial console connects the guest to the outside world.
 
-**Research preview** · The full boot ran in a local TON Virtual Machine. The public Testnet example resumed a saved system. This checkout runs a small instruction test and verifies recorded output. It cannot yet rebuild and boot the full guest independently.
+A transaction can only do a limited amount of work. The contract saves the program counter, registers, modified memory and device state in TON cells. The next message resumes the same machine. Even a short shell command can span hundreds of transactions.
 
-## What reached the console?
+**What runs today?** Local TVM reached an interactive root shell starting at CPU reset. On TON Testnet, an earlier contract restored an already booted machine and ran `echo TON`. A full cold boot on the public network remains an open milestone.
 
-Selected lines from the [12 MiB serial capture](evidence/cold-uart.txt), with timestamps omitted.
+## Which Linux runs here?
+
+| Component | Configuration |
+|---|---|
+| Kernel | Linux 6.1.14 NOMMU — built for a CPU without a memory management unit |
+| Processor | One 32-bit RISC-V core, RV32IMA target (integer, multiply/divide, atomics) |
+| Guest RAM | 12 MiB for cold boot, 16 MiB in a separate restore experiment |
+| Boot memory report | 8,588 KiB available at early kernel initialization, before freeing init memory |
+| User space | Buildroot · BusyBox 1.36.0 · 168 applets counted in the reference guest |
+| Console | UART 8250 · `ttyS0` · `0x10000000` · 4,096-byte output buffer |
+| Timer | Emulated CLINT clock and timer interrupts |
+| Contract toolchain | Tolk · Acton 1.2.1 |
+
+The [boot log](evidence/cold-uart.txt) shows Linux starting /init, Buildroot accepting a root login and BusyBox presenting a prompt. The harness supplies the login only after the prompt appears.
 
 ```console
-Run /init as init process
+[    1.233101] Run /init as init process
 Welcome to Buildroot
 buildroot login: root
 Jan  1 00:00:02 login[23]: root login on 'console'
 ~ #
 ```
 
-| Starting state | Execution environment | Observed result |
-|---|---|---|
-| CPU reset, 12 MiB | Local direct TVM | Root prompt after 39,575,113 instructions in 134 segments |
-| CPU reset, 12 MiB | Local gas-limited messages | First kernel output after 961 Run messages |
-| Saved system, 16 MiB | Local gas-limited messages | 197 fragments loaded, then `echo READY` completed in 899 Run calls |
-| Earlier saved system | TON Testnet | [First transaction of the echo TON demonstration](https://testnet.tonviewer.com/transaction/a58522dee06895d7b60f8fd2e21c1befef1d136206724daa3c1bf4c848e6b4e1) |
+In a separate [reference session](examples/busybox/console.txt), the shell ran loops, pipes, file operations and background processes. Files survived across commands in the same boot. A fresh reset starts with the original image. The test found no network interface. Guest root does not control the TON account.
 
-## Start here
+## How much does it cost?
+
+**Local tests cost zero GRAM.** They run on your computer without a wallet or deployment. The table below reports the historical net spend of one [Testnet contract](https://testnet.tonviewer.com/kQDQc_Vyaf8sDrNTMUGzdRLwlcviwx46cA5DHL9-kzFMk0Mw) using a saved shell.
+
+| Testnet operation | Contract transactions | Compute gas | Elapsed | Test GRAM spent |
+|---|---:|---:|---:|---:|
+| Deploy, load 182 RAM blocks and seal | 184 | 1 320 685 | 13 min 57 s | 7.518693274 |
+| Run `echo TON` | 838 | 740 755 786 | 3 min 43 s | 49.449939971 |
+| **Total** | **1 022** | **742 076 471** | Two intervals | **56.968633245** |
+
+The command ran 130,329 guest instructions across 17 batches. The spend accounts for refunds and changes to the contract balance. It includes more than compute fees. Storage can continue to accrue after execution stops. Different commands take different paths, so the example is neither a flat command price nor a Mainnet estimate.
+
+[First command transaction](https://testnet.tonviewer.com/transaction/b61ca34b9aa325938c9fb0288e5f3dac0df08318059dd649dbcb84b6bef4681a) · [Last command transaction](https://testnet.tonviewer.com/transaction/a58522dee06895d7b60f8fd2e21c1befef1d136206724daa3c1bf4c848e6b4e1) · [Testnet records](evidence/testnet.csv)
+
+### How much work does a cold boot take?
+
+| Local TVM experiment | Guest instructions | Execution | Compute gas |
+|---|---:|---|---:|
+| Reset → first kernel line | 348 237 | 961 capped messages | 839 834 481 |
+| Reset → root prompt | 39 575 113 | 134 direct segments | 146 070 822 008 |
+| Restored 16 MiB guest → `echo READY` | 142 139 | 899 Run | 803 497 182 |
+
+The first row covers only the beginning of the second run, using a different execution mode. Direct segments can exceed the gas limit of a network transaction. The 16 MiB row excludes loading the snapshot and sending the input. [Gas accounting](docs/GAS.md) explains the boundaries.
+
+## Try it locally
+
+Use Linux with Git, Bash, GNU coreutils and Python 3. No guest image is needed for these checks.
 
 ```sh
 git clone https://github.com/Pamblus/ton-linux.git
 cd ton-linux
-bash tools/check.sh       # Bash, Python 3, GNU coreutils
-bash tools/smoke.sh       # also requires Acton 1.2.1
+bash tools/check.sh
 ```
 
-[Setup and expected output](docs/QUICKSTART.md) · [Guest inputs and replay limits](docs/REPRODUCE.md)
+This verifies six hashes, the serial transcript, 134 checkpoint transitions and 961 message records. Install Acton 1.2.1 and run `bash tools/smoke.sh` to execute three tests covering arithmetic, register serialization and RAM boundaries.
 
-## Inspect or replay the measurements
+### Replay Linux in TVM
 
-- [Verify 134 direct segments and 961 local messages](benchmarks/README.md) with `python3 benchmarks/verify.py`. No guest files are needed.
-- [Build the reference CPU and replay TVM checkpoints](replay/README.md) using the pinned kernel image and device tree.
-- [Browse guest programs](examples/README.md), including Tiny BASIC, gzip and a synthetic FSK decoder.
+**Two external files are required.** Place `Image.devlinks-single` and `no-cpu-map.dtb` in `guest-build/`. The [patch recipe](docs/REPRODUCE.md) requires the exact original Image and DTB. They are not distributed here. The harness also needs GCC, Python 3.11 and Acton.
+
+| Command | Expected stopping point |
+|---|---|
+| `bash replay/run.sh capped ./guest-build 1` | 13 messages, 100,000 instructions |
+| `bash replay/run.sh direct ./guest-build 2` | Two segments, 600,000 instructions |
+| `bash replay/run.sh capped ./guest-build` | First kernel line |
+| `bash replay/run.sh direct ./guest-build` | Root prompt |
+
+The two short runs were repeated with this harness. The historical full run took about 32 minutes in Acton tests. Allow several GiB for generated frames. The harness checks a scripted login and stops at the prompt. It does not open a live terminal.
 
 ## How execution resumes
 
@@ -56,15 +96,18 @@ flowchart TD
     G --> A
 ```
 
-This shows manual stepping. [Start and Continue](docs/PROTOCOL.md) can chain bounded calls.
+The diagram shows manual stepping. Start and Continue can chain calls. The contract stores RAM sparsely. A 120-byte page fits in 960 bits, 17 pages form a group and 25 groups form a 51,000-byte block. Missing pages read as zero. The reference CPU supplies expected states for comparison. From the second segment onward, TVM resumes its own saved state.
 
-| For readers interested in | Entry point |
+## Repository guide
+
+| Topic | Files |
 |---|---|
-| CPU, guest boot and devices | [Architecture](docs/ARCHITECTURE.md) · [Core](contracts/RvCore.tolk) |
-| State layout and sparse RAM | [Memory walkthrough](docs/MEMORY.md) · [Types](contracts/types.tolk) |
-| Gas and optimizations | [Experiment log](docs/EXPERIMENTS.md) · [Gas accounting](docs/GAS.md) |
-| Independent checks | [Evidence](evidence/README.md) · [Tests](tests/) · [Guest patches](guest/patches/) |
-| Alternative loader | [16 MiB experiment](experiments/warm16/README.md) |
-| Project status | [Roadmap](ROADMAP.md) · [Changes](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) |
+| Setup | [Quick start](docs/QUICKSTART.md) · [Guest patches](guest/patches/) · [Checks](tools/check.sh) |
+| CPU and devices | [Architecture](docs/ARCHITECTURE.md) · [RvCore.tolk](contracts/RvCore.tolk) · [Reference CPU](replay/reference/) |
+| Storage and messages | [RAM layout](docs/MEMORY.md) · [Protocol](docs/PROTOCOL.md) · [types.tolk](contracts/types.tolk) |
+| Results | [Experiments](docs/EXPERIMENTS.md) · [Gas tables](benchmarks/README.md) · [Evidence](evidence/README.md) |
+| Reproduction | [Replay harness](replay/README.md) · [Verifier](benchmarks/verify.py) · [16 MiB loader](experiments/warm16/README.md) |
+| Guest programs | [Catalog](examples/README.md) · [BusyBox](examples/busybox/) · [Tiny BASIC](examples/tiny-basic/) · [FSK](examples/radio-fsk/) · [gzip](examples/gzip-dynamic/) |
+| Development | [Tests](tests/) · [CI](.github/workflows/check.yml) · [Contributing](CONTRIBUTING.md) · [Changes](CHANGELOG.md) · [Security](SECURITY.md) |
 
-[MIT license](LICENSE) for original project code. Linux, Buildroot and BusyBox are separate upstream projects. No guest image or saved machine state is distributed here.
+Original project code uses the [MIT license](LICENSE). The [reference implementation](replay/README.md) credits Charles Lohr. Linux, Buildroot and BusyBox retain their respective licenses.
