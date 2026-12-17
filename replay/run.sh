@@ -41,5 +41,11 @@ import csv,sys,pathlib
 i=int(sys.argv[2])
 r=list(csv.DictReader(open(sys.argv[1])))[i-1]
 assert pathlib.Path(f'runner/actual{i:03}/VERIFIED').read_text().split()==[r['end'],r['output_hash'],r['blocks']], 'Historical state mismatch'
+fixture = pathlib.Path(f'runner/fixture{i:03}')
+before = (fixture / 'uart-before.bin').read_bytes()
+after = (fixture / 'uart-end.bin').read_bytes()
+if len(after) > len(before):
+    print("Verified UART", flush=True)
+    sys.stdout.buffer.write(after[len(before):].replace(bytes([0]), b'') + bytes([10]))
 PY
 done

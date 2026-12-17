@@ -2,3 +2,5 @@
 evidence/*.bin -text -diff
 *.tolk text eol=lf
 *.sh text eol=lf
+guest/ton12/devlinks.text binary
+guest/ton12/*.dtb binary

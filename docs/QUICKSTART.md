@@ -2,6 +2,10 @@
 
 Use Linux with Git, Bash, GNU coreutils and Python 3. Run commands from the repository root. No wallet or RPC endpoint is required.
 
+## Boot the 12 MiB Linux guest
+
+After cloning or unpacking the GitHub ZIP, open a terminal in the project directory. On Debian or Ubuntu install dependencies if needed with `sudo apt install python3 build-essential ca-certificates`. Run `python3 boot.py`. Expect a root prompt and a PASS line. For a real TVM checkpoint, run `python3 boot.py tvm 1`. See [guest modes](../guest/ton12/README.md). Neither command sends transactions.
+
 ## Inspect the saved run
 
 ```sh

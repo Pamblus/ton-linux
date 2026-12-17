@@ -16,3 +16,7 @@ jobs:
         run: gcc -O3 replay/reference/mini-rv32ima.c -lm -o "$RUNNER_TEMP/rv"
       - name: Check Python syntax
         run: python3 -m compileall -q benchmarks replay tools guest/patches
+      - name: Boot the Linux guest from a clean checkout
+        run: python3 boot.py
+      - name: Verify the first TVM checkpoint
+        run: python3 boot.py tvm 1

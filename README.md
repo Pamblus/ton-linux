@@ -8,6 +8,16 @@ A transaction can only do a limited amount of work. The contract saves the progr
 
 **What runs today?** Local TVM reached an interactive root shell starting at CPU reset. On TON Testnet, an earlier contract restored an already booted machine and ran `echo TON`. A full cold boot on the public network remains an open milestone.
 
+### Boot Linux in one command
+
+From the downloaded project directory on Linux with Python 3 and GCC, run
+
+```sh
+python3 boot.py
+```
+
+The reference RISC-V CPU boots Linux to the root prompt and compares serial output with TVM. For **local TVM execution**, use `python3 boot.py tvm 1` for the first kernel line or `python3 boot.py tvm` for the full shell boot. Login is automated and the demo exits at the prompt. [Guest package](guest/ton12/README.md).
+
 ![Linux 6.1.14 boots to a root shell in local TVM](assets/ton-linux-boot.gif)
 
 *Accelerated replay of the [UART capture](evidence/cold-uart.txt) from local TVM, from kernel startup to the root prompt.*
@@ -89,14 +99,14 @@ This verifies six hashes, the serial transcript, 134 checkpoint transitions and 
 
 ### Replay Linux in TVM
 
-**Two external files are required.** Place `Image.devlinks-single` and `no-cpu-map.dtb` in `guest-build/`. The [patch recipe](docs/REPRODUCE.md) requires the exact original Image and DTB. They are not distributed here. The harness also needs GCC, Python 3.11 and Acton.
+The first launch downloads the pinned Linux archive (about 1.5 MB), verifies SHA-256 and applies the project changes. Files are cached in `guest-build/`. TVM uses Acton 1.2.1. If absent from PATH on glibc Linux x86-64 or ARM64, it is downloaded into the project directory. Use `python3 boot.py prepare` to materialize the files without booting. [Details](docs/REPRODUCE.md).
 
 | Command | Expected stopping point |
 |---|---|
-| `bash replay/run.sh capped ./guest-build 1` | 13 messages, 100,000 instructions |
-| `bash replay/run.sh direct ./guest-build 2` | Two segments, 600,000 instructions |
-| `bash replay/run.sh capped ./guest-build` | First kernel line |
-| `bash replay/run.sh direct ./guest-build` | Root prompt |
+| `python3 boot.py capped 1` | 13 messages, 100,000 instructions |
+| `python3 boot.py tvm 2` | Two segments, 600,000 instructions |
+| `python3 boot.py capped` | First kernel line |
+| `python3 boot.py tvm` | Root prompt |
 
 The two short runs were repeated with this harness. The historical full run took about 32 minutes in Acton tests. Allow several GiB for generated frames. The harness checks a scripted login and stops at the prompt. It does not open a live terminal.
 

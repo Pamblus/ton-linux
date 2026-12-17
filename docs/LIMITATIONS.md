@@ -9,7 +9,7 @@
 | Is there a disk? | Files persist within one boot. No independently persistent block disk is demonstrated. |
 | Does it have Internet access? | No interface was observed in the reference session. Socket compatibility was not established. |
 | Can anyone send shell input? | The owner controls input. The public Testnet example is historical. |
-| Can I rebuild everything from a clone? | Lightweight checks work without an image. Replay needs external pinned inputs. The 16 MiB runner and snapshot are separate. |
+| Can I rebuild everything from a clone? | Lightweight checks work without an image. boot.py fetches a pinned prebuilt base, applies the project changes and verifies the result. A kernel build from original source remains separate. The 16 MiB runner and snapshot are separate. |
 | Will 134 transactions boot Linux? | 134 counts direct local segments. A separate capped experiment needed 961 messages just to reach the first line. |
 | How much does Mainnet boot cost? | No full Mainnet boot measurement is available. The [Testnet record](../evidence/testnet.csv) covers a snapshot and one command. |
 

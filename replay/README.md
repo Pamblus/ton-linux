@@ -1,6 +1,6 @@
 # Replay a local boot
 
-This harness requires **two external guest files**. Build them using the [patch recipe](../docs/REPRODUCE.md) if you have the exact baseline Image and DTB. Both outputs are checked against [SHA-256](../guest/patches/OUTPUTS.sha256). No wallet or RPC is involved.
+Run `python3 boot.py prepare` from the project root to populate guest-build automatically. The [launcher](../boot.py) also supports `python3 boot.py tvm 2` and `python3 boot.py capped 1`. The lower-level commands below require Acton on PATH. No wallet or RPC is involved.
 
 Use a little-endian Linux host with GCC, Python 3.11, Bash, GNU coreutils, Acton 1.2.1 and its standard library. Run from the repository root. Start small.
 
