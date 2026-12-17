@@ -1,5 +1,9 @@
 ![Linux on TON — RISC-V, Tolk, TVM](assets/linux-on-ton.png)
 
+**[Контракт в Testnet](https://testnet.tonviewer.com/kQDQc_Vyaf8sDrNTMUGzdRLwlcviwx46cA5DHL9-kzFMk0Mw)** · [Исходный код](contracts/RvCore.tolk)
+
+`echo TON` · [Первая транзакция](https://testnet.tonviewer.com/transaction/b61ca34b9aa325938c9fb0288e5f3dac0df08318059dd649dbcb84b6bef4681a) · [Последняя транзакция](https://testnet.tonviewer.com/transaction/a58522dee06895d7b60f8fd2e21c1befef1d136206724daa3c1bf4c848e6b4e1)
+
 [English](README.md) · [Быстрый старт](docs/QUICKSTART.md) · [Измерения](benchmarks/README.md) · [План развития](ROADMAP.md)
 
 **Linux on TON — компьютер с процессором RISC-V, реализованный в виде смарт-контракта TON.** Контракт написан на Tolk. Внутри виртуальной машины TON (TVM) он исполняет машинные инструкции ядра Linux и пользовательских программ. Ввод и вывод идут через виртуальный последовательный порт.

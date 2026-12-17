@@ -1,5 +1,9 @@
 ![Linux on TON — RISC-V, Tolk, TVM](assets/linux-on-ton.png)
 
+**[Testnet contract](https://testnet.tonviewer.com/kQDQc_Vyaf8sDrNTMUGzdRLwlcviwx46cA5DHL9-kzFMk0Mw)** · [Source code](contracts/RvCore.tolk)
+
+`echo TON` · [First transaction](https://testnet.tonviewer.com/transaction/b61ca34b9aa325938c9fb0288e5f3dac0df08318059dd649dbcb84b6bef4681a) · [Last transaction](https://testnet.tonviewer.com/transaction/a58522dee06895d7b60f8fd2e21c1befef1d136206724daa3c1bf4c848e6b4e1)
+
 [Русская версия](README.ru.md) · [Quick start](docs/QUICKSTART.md) · [Measurements](benchmarks/README.md) · [Roadmap](ROADMAP.md)
 
 **Linux on TON is a RISC-V computer implemented as a TON smart contract.** The contract, written in Tolk, executes the machine instructions of a Linux kernel and its user programs inside the TON Virtual Machine (TVM). A serial console connects the guest to the outside world.
