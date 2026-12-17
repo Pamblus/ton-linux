@@ -1,0 +1,143 @@
+Jan  1 00:00:02 login[27]: root login on 'console'
+
+~ # x=TON; for i in A B; do printf '%s:%s\n' "$x" "$i"; done
+TON:A
+TON:B
+~ # uname -srm; echo M_OS:$?; busybox | head -n 1; busybox --list | wc -l; echo
+
+M_APPLETS:$?
+Linux 6.1.14 riscv32
+M_OS:0
+BusyBox v1.36.0 (2023-03-25 09:18:48 EDT) multi-call binary.
+168
+M_APPLETS:0
+~ # f(){ printf '%s\n' "$1"; }; v=abc; f "$v" | tr a-z A-Z > /tmp/ton-matrix-pip
+
+e; read got < /tmp/ton-matrix-pipe; [ "$got" = ABC ] && rm /tmp/ton-matrix-pipe;
+
+ echo M_PIPE:$?:$got
+[    3.099838] exe: page allocation failure: order:8, mode:0xcc0(GFP_KERNEL), nodemask=(null)
+[    3.100708] CPU: 0 PID: 35 Comm: exe Not tainted 6.1.14 #4
+[    3.101374] Hardware name: riscv-minimal-nommu,qemu (DT)
+[    3.101783] Call Trace:
+[    3.102142] [<80003520>] 0x80003520
+[    3.102603] [<8016db6c>] 0x8016db6c
+[    3.103115] [<8017051c>] 0x8017051c
+[    3.103575] [<80170554>] 0x80170554
+[    3.104087] [<800778a0>] 0x800778a0
+[    3.104548] [<80077cf0>] 0x80077cf0
+[    3.105060] [<800781f4>] 0x800781f4
+[    3.105521] [<80078550>] 0x80078550
+[    3.105982] [<80078a0c>] 0x80078a0c
+[    3.106494] [<8007320c>] 0x8007320c
+[    3.106955] [<80069f1c>] 0x80069f1c
+[    3.107467] [<80069fa4>] 0x80069fa4
+[    3.107927] [<800be168>] 0x800be168
+[    3.108439] [<8008a5d0>] 0x8008a5d0
+[    3.108900] [<8008aab0>] 0x8008aab0
+[    3.109412] [<8008b780>] 0x8008b780
+[    3.109873] [<80001e3c>] 0x80001e3c
+[    3.110334] Mem-Info:
+[    3.110795] active_anon:0 inactive_anon:0 isolated_anon:0
+[    3.110795]  active_file:0 inactive_file:0 isolated_file:0
+[    3.110795]  unevictable:525 dirty:0 writeback:0
+[    3.110795]  slab_reclaimable:54 slab_unreclaimable:149
+[    3.110795]  mapped:0 shmem:0 pagetables:0
+[    3.110795]  sec_pagetables:0 bounce:0
+[    3.110795]  kernel_misc_reclaimable:0
+[    3.110795]  free:1008 free_pcp:0 free_cma:0
+[    3.112945] Node 0 active_anon:0kB inactive_anon:0kB active_file:0kB inactive_file:0kB unevictable:2100kB isolated(anon):0kB isolated(file):0kB mapped:0kB dirty:0kB writeback:0kB shmem:0kB writeback_tmp:0kB kernel_stack:144kB pagetables:0kB sec_pagetables:0kB all_unreclaimable? no
+[    3.114583] Normal free:4032kB boost:0kB min:368kB low:460kB high:552kB reserved_highatomic:0KB active_anon:0kB inactive_anon:0kB active_file:0kB inactive_file:0kB unevictable:2100kB writepending:0kB present:12284kB managed:10052kB mlocked:0kB bounce:0kB free_pcp:0kB local_pcp:0kB free_cma:0kB
+[    3.116631] lowmem_reserve[]: 0 0
+[    3.117297] Normal: 4*4kB (UM) 6*8kB (M) 0*16kB 4*32kB (UM) 4*64kB (M) 2*128kB (UM) 5*256kB (M) 4*512kB (M) 0*1024kB 0*2048kB 0*4096kB = 4032kB
+[    3.121137] 538 total pagecache pages
+[    3.121547] 3071 pages RAM
+[    3.121854] 0 pages HighMem/MovableOnly
+[    3.122212] 558 pages reserved
+[    3.122571] nommu: Allocation of length 712704 from process 35 (exe) failed
+[    3.123134] active_anon:0 inactive_anon:0 isolated_anon:0
+[    3.123134]  active_file:0 inactive_file:0 isolated_file:0
+[    3.123134]  unevictable:525 dirty:0 writeback:0
+[    3.123134]  slab_reclaimable:54 slab_unreclaimable:149
+[    3.123134]  mapped:0 shmem:0 pagetables:0
+[    3.123134]  sec_pagetables:0 bounce:0
+[    3.123134]  kernel_misc_reclaimable:0
+[    3.123134]  free:1008 free_pcp:0 free_cma:0
+[    3.125489] Node 0 active_anon:0kB inactive_anon:0kB active_file:0kB inactive_file:0kB unevictable:2100kB isolated(anon):0kB isolated(file):0kB mapped:0kB dirty:0kB writeback:0kB shmem:0kB writeback_tmp:0kB kernel_stack:144kB pagetables:0kB sec_pagetables:0kB all_unreclaimable? no
+[    3.127179] Normal free:4032kB boost:0kB min:368kB low:460kB high:552kB reserved_highatomic:0KB active_anon:0kB inactive_anon:0kB active_file:0kB inactive_file:0kB unevictable:2100kB writepending:0kB present:12284kB managed:10052kB mlocked:0kB bounce:0kB free_pcp:0kB local_pcp:0kB free_cma:0kB
+[    3.129022] lowmem_reserve[]: 0 0
+[    3.129739] Normal: 4*4kB (UM) 6*8kB (M) 0*16kB 4*32kB (UM) 4*64kB (M) 2*128kB (UM) 5*256kB (M) 4*512kB (M) 0*1024kB 0*2048kB 0*4096kB = 4032kB
+[    3.133579] 538 total pagecache pages
+[    3.133988] binfmt_flat: Unable to allocate RAM for process text/data, errno -12
+sh: bad number
+M_PIPE:0:ABC
+~ # d=/tmp/ton-matrix; mkdir "$d" && echo first > "$d/a" && echo second >> "$d/a
+
+" && mv "$d/a" "$d/b" && cat "$d/b" && rm "$d/b" && rmdir "$d" && [ ! -e "$d" ];
+
+ echo M_FS:$?
+first
+second
+M_FS:0
+~ # read up idle < /proc/uptime; read line < /proc/version; printf 'M_PROC:%s:%s
+
+\n' "$up" "$line"; [ -r /proc/self/status ]; echo M_PROC_STATUS:$?
+M_PROC:3.70:Linux version 6.1.14 (cnlohr@cnlohr-1520) (riscv32-buildroot-linux-uclibc-gcc.br_real (Buildroot 2023.02-145-gf6c5488ad2) 12.2.0, GNU ld (GNU Binutils) 2.38) #4 Sat Mar 25 09:20:08 EDT 2023
+M_PROC_STATUS:0
+~ # (exit 7) & pid=$!; wait "$pid"; rc=$?; printf 'M_WAIT:%s:%s\n' "$pid" "$rc";
+
+ [ "$pid" -gt 1 ] && [ "$rc" = 7 ]; echo M_PROC_WAIT:$?
+[1] 42
+[    4.052596] nommu: Allocation of length 712704 from process 44 (exe) failed
+[    4.053210] active_anon:0 inactive_anon:0 isolated_anon:0
+[    4.053210]  active_file:0 inactive_file:0 isolated_file:0
+[    4.053210]  unevictable:538 dirty:0 writeback:0
+[    4.053210]  slab_reclaimable:55 slab_unreclaimable:149
+[    4.053210]  mapped:0 shmem:0 pagetables:0
+[    4.053210]  sec_pagetables:0 bounce:0
+[    4.053210]  kernel_misc_reclaimable:0
+[    4.053210]  free:1007 free_pcp:0 free_cma:0
+[    4.055463] Node 0 active_anon:0kB inactive_anon:0kB active_file:0kB inactive_file:0kB unevictable:2152kB isolated(anon):0kB isolated(file):0kB mapped:0kB dirty:0kB writeback:0kB shmem:0kB writeback_tmp:0kB kernel_stack:144kB pagetables:0kB sec_pagetables:0kB all_unreclaimable? no
+[    4.057152] Normal free:4028kB boost:0kB min:368kB low:460kB high:552kB reserved_highatomic:0KB active_anon:0kB inactive_anon:0kB active_file:0kB inactive_file:0kB unevictable:2152kB writepending:0kB present:12284kB managed:10052kB mlocked:0kB bounce:0kB free_pcp:0kB local_pcp:0kB free_cma:0kB
+[    4.058996] lowmem_reserve[]: 0 0
+[    4.059712] Normal: 3*4kB (M) 6*8kB (M) 0*16kB 4*32kB (UM) 4*64kB (M) 2*128kB (UM) 5*256kB (M) 4*512kB (M) 0*1024kB 0*2048kB 0*4096kB = 4028kB
+[    4.063552] 538 total pagecache pages
+[    4.063962] binfmt_flat: Unable to allocate RAM for process text/data, errno -12
+[    4.083327] nommu: Allocation of length 712704 from process 45 (id) failed
+[    4.083890] active_anon:0 inactive_anon:0 isolated_anon:0
+[    4.083890]  active_file:0 inactive_file:0 isolated_file:0
+[    4.083890]  unevictable:538 dirty:0 writeback:0
+[    4.083890]  slab_reclaimable:55 slab_unreclaimable:149
+[    4.083890]  mapped:0 shmem:0 pagetables:0
+[    4.083890]  sec_pagetables:0 bounce:0
+[    4.083890]  kernel_misc_reclaimable:0
+[    4.083890]  free:1004 free_pcp:0 free_cma:0
+sh: bad number
+[    4.086296] Node 0 active_anon:0kB inactive_anon:0kB active_file:0kB inactive_file:0kB unevictable:2152kB isolated(anon):0kB isolated(file):0kB mapped:0kB dirty:0kB writeback:0kB shmem:0kB writeback_tmp:0kB kernel_stack:144kB pagetables:0kB sec_pagetables:0kB all_unreclaimable? no
+[    4.087986] Normal free:4016kB boost:0kB min:368kB low:460kB high:552kB reserved_highatomic:0KB active_anon:0kB inactive_anon:0kB active_file:0kB inactive_file:0kB unevictable:2152kB writepending:0kB present:12284kB managed:10052kB mlocked:0kB bounce:0kB free_pcp:0kB local_pcp:0kB free_cma:0kB
+[    4.089829] lowmem_reserve[]: 0 0
+[    4.090546] Normal: 4*4kB (UM) 6*8kB (M) 1*16kB (U) 3*32kB (M) 4*64kB (M) 2*128kB (UM) 5*256kB (M) 4*512kB (M) 0*1024kB 0*2048kB 0*4096kB = 4016kB
+[    4.094540] 538 total pagecache pages
+[    4.094949] binfmt_flat: Unable to allocate RAM for process text/data, errno -12
+sh: bad number
+[1] Done
+M_WAIT:42:7
+M_PROC_WAIT:0
+~ # echo M_NET_BEGIN; for path in /sys/class/net/*; do [ -e "$path" ] && printf
+
+'NETIF:%s\n' "${path##*/}"; done; cat /proc/net/dev; cat /proc/net/route; echo M
+
+_NET_END
+M_NET_BEGIN
+cat: can't open '/proc/net/dev': No such file or directory
+cat: can't open '/proc/net/route': No such file or directory
+M_NET_END
+~ # mkdir /tmp/ton-matrix-persist && printf 'guest-memory\n' > /tmp/ton-matrix-p
+
+ersist/state; echo M_WRITE:$?
+M_WRITE:0
+~ # read saved < /tmp/ton-matrix-persist/state; [ "$saved" = guest-memory ]; ech
+
+o M_SAME_BOOT:$?:$saved
+M_SAME_BOOT:0:guest-memory
+~ #

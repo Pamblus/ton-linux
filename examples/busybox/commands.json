@@ -1,0 +1,11 @@
+[
+  "x=TON; for i in A B; do printf '%s:%s\\n' \"$x\" \"$i\"; done",
+  "uname -srm; echo M_OS:$?; busybox | head -n 1; busybox --list | wc -l; echo M_APPLETS:$?",
+  "f(){ printf '%s\\n' \"$1\"; }; v=abc; f \"$v\" | tr a-z A-Z > /tmp/ton-matrix-pipe; read got < /tmp/ton-matrix-pipe; [ \"$got\" = ABC ] && rm /tmp/ton-matrix-pipe; echo M_PIPE:$?:$got",
+  "d=/tmp/ton-matrix; mkdir \"$d\" && echo first > \"$d/a\" && echo second >> \"$d/a\" && mv \"$d/a\" \"$d/b\" && cat \"$d/b\" && rm \"$d/b\" && rmdir \"$d\" && [ ! -e \"$d\" ]; echo M_FS:$?",
+  "read up idle < /proc/uptime; read line < /proc/version; printf 'M_PROC:%s:%s\\n' \"$up\" \"$line\"; [ -r /proc/self/status ]; echo M_PROC_STATUS:$?",
+  "(exit 7) & pid=$!; wait \"$pid\"; rc=$?; printf 'M_WAIT:%s:%s\\n' \"$pid\" \"$rc\"; [ \"$pid\" -gt 1 ] && [ \"$rc\" = 7 ]; echo M_PROC_WAIT:$?",
+  "echo M_NET_BEGIN; for path in /sys/class/net/*; do [ -e \"$path\" ] && printf 'NETIF:%s\\n' \"${path##*/}\"; done; cat /proc/net/dev; cat /proc/net/route; echo M_NET_END",
+  "mkdir /tmp/ton-matrix-persist && printf 'guest-memory\\n' > /tmp/ton-matrix-persist/state; echo M_WRITE:$?",
+  "read saved < /tmp/ton-matrix-persist/state; [ \"$saved\" = guest-memory ]; echo M_SAME_BOOT:$?:$saved"
+]

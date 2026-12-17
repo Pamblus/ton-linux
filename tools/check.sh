@@ -15,3 +15,5 @@ print("UART transcripts and guest patch syntax: OK")
 PY
 for path in tools/*.sh guest/patches/*.sh; do bash -n "$path"; done
 python3 tools/transcript.py
+python3 benchmarks/verify.py
+for path in replay/*.sh; do bash -n "$path"; done

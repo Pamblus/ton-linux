@@ -12,6 +12,6 @@ bash guest/patches/build.sh ./inputs ./guest-build
 
 Use `RISCV_PREFIX` to specify another path prefix for the tools, including the final hyphen. The script checks the inputs and expected outputs. The release candidate reproduced all five output hashes in a fresh directory on the research server with existing dependencies; the exact original Image has not been recreated from a publicly documented kernel/Buildroot config.
 
-## What this checkout does not reproduce
+## Replay from pinned outputs
 
-The full 134-segment cold replay and the 16 MiB transaction series require additional guest inputs, checkpoint fixtures and harness material. The transcripts here are evidence from the completed runs, not a substitute for re-execution. Public-network cold boot, a clean-machine installation and fees for the current candidate are unverified. No guest Image, DTB, wallet or private snapshot is included.
+Use the [local harness](../replay/README.md) with Image.devlinks-single and no-cpu-map.dtb. The reference generates checkpoints on demand. The original guest inputs are external. The separate 16 MiB restore still requires its own runner and snapshot. Public cold boot, clean-machine reconstruction of the original kernel and live fees remain unverified.

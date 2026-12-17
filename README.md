@@ -28,13 +28,19 @@ Jan  1 00:00:02 login[23]: root login on 'console'
 ## Start here
 
 ```sh
-git clone -b research/reproducible-preview https://github.com/Pamblus/ton-linux.git
+git clone https://github.com/Pamblus/ton-linux.git
 cd ton-linux
 bash tools/check.sh       # Bash, Python 3, GNU coreutils
 bash tools/smoke.sh       # also requires Acton 1.2.1
 ```
 
 [Setup and expected output](docs/QUICKSTART.md) · [Guest inputs and replay limits](docs/REPRODUCE.md)
+
+## Inspect or replay the measurements
+
+- [Verify 134 direct segments and 961 local messages](benchmarks/README.md) with `python3 benchmarks/verify.py`. No guest files are needed.
+- [Build the reference CPU and replay TVM checkpoints](replay/README.md) using the pinned kernel image and device tree.
+- [Browse guest programs](examples/README.md), including Tiny BASIC, gzip and a synthetic FSK decoder.
 
 ## How execution resumes
 
