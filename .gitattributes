@@ -1,0 +1,4 @@
+* text=auto
+evidence/*.bin -text -diff
+*.tolk text eol=lf
+*.sh text eol=lf

@@ -1,0 +1,14 @@
+.acton/
+build/
+guest-build*/
+inputs/
+__pycache__/
+*.pyc
+.env*
+*.key
+*token*
+*.boc
+*.img
+*.dtb
+*.bflt
+*.log
