@@ -15,7 +15,7 @@ The reference boot uses fresh CPU execution. Login is scripted. It stops at the 
 
 ## Exact guest contents
 
-This package includes our startup changes as [patch scripts](../patches/), the 576-byte compiled [device-link helper](devlinks.text) from [devlinks.S](../patches/devlinks.S) and the 1,536-byte [device tree](no-cpu-map.dtb). The 12 MiB tree derives from [CNLohr's tree](https://github.com/cnlohr/mini-rv32ima/blob/84858f58cb41899705e2ff2d6ee3b2d5c0795bfe/mini-rv32ima/sixtyfourmb.dtb) under [MIT](LICENSE.dtb). We adjusted the memory range and removed the empty CPU map.
+This package includes our startup changes as [patch scripts](../patches/), the 576-byte compiled [device-link helper](devlinks.text) from [devlinks.S](../patches/devlinks.S) and the 1,536-byte [device tree](no-cpu-map.dtb). The 12 MiB tree derives from [CNLohr's tree](https://github.com/cnlohr/mini-rv32ima/blob/84858f58cb41899705e2ff2d6ee3b2d5c0795bfe/mini-rv32ima/sixtyfourmb.dtb) under [MIT](LICENSE-DTB). We adjusted the memory range and removed the empty CPU map.
 
 The [base archive](https://github.com/cnlohr/mini-rv32ima-images/blob/7da8c6e486b7d510426b5c2283cd338abcf04eb7/images/linux-6.1.14-rv32nommu-cnl-1.zip) is fetched directly from upstream. Its kernel and embedded Buildroot filesystem are prebuilt. The launcher checks the ZIP and Image before applying the startup changes. It disables an empty init scan and a redundant remount, then replaces four link commands with the project helper. See [output hashes](../patches/OUTPUTS.sha256).
 
